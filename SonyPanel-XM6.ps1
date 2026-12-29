@@ -1,4 +1,4 @@
-﻿# SonyPanel-XM6.ps1 - panel kontrol Sony WH-1000XM6 untuk Windows, bahasa Indonesia
+﻿# SonyPanel-XM6.ps1 - panel kontrol Sony WH-1000XM6 untuk Windows, bahasa Indonesia + Inggris
 # Turunan dari SonyXM5Panel, disesuaikan ke XM6: sub-tipe 0x19, satu perintah per ACK,
 # tanpa tombol Speak-to-Chat, status tombol hanya berubah setelah dikonfirmasi headphone.
 # Sumber: https://github.com/pachellber-marine/SonyXM5Panel
@@ -178,7 +178,7 @@ function Unescape([byte[]]$raw) {
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Sony WH-1000XM6 Controller" Height="560" Width="540"
+        Title="Sony WH-1000XM6 Controller" Height="560" Width="580"
         WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
         Background="{DynamicResource BgBrush}" FontFamily="Segoe UI, Microsoft YaHei UI" UseLayoutRounding="True">
   <Window.Resources>
@@ -233,6 +233,7 @@ function Unescape([byte[]]$raw) {
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
         <Ellipse x:Name="Dot" Grid.Column="0" Width="11" Height="11" Fill="#DC2626" VerticalAlignment="Center" Margin="2,0,10,0"/>
         <TextBlock x:Name="ConnText" Grid.Column="1" Text="Belum tersambung" FontSize="14" FontWeight="SemiBold"
@@ -242,12 +243,15 @@ function Unescape([byte[]]$raw) {
         <Button x:Name="BtnTheme" Grid.Column="3" Content="Tema: Sistem" Style="{StaticResource RdBtn}" Width="96" Height="28"
                 Margin="8,0,0,0" Background="{DynamicResource BtnBrush}" Foreground="{DynamicResource TextBrush}" FontSize="12"
                 ToolTip="Klik untuk ganti: Sistem, Terang, Gelap"/>
+        <Button x:Name="BtnLang" Grid.Column="4" Content="ID" Style="{StaticResource RdBtn}" Width="36" Height="28"
+                Margin="8,0,0,0" Background="{DynamicResource BtnBrush}" Foreground="{DynamicResource TextBrush}" FontSize="12"
+                ToolTip="Ganti bahasa / Change language"/>
       </Grid>
     </Border>
 
     <Border Grid.Row="1" Style="{StaticResource Card}">
       <StackPanel>
-        <TextBlock Text="Kontrol suara sekitar" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextBrush}" Margin="2,0,0,10"/>
+        <TextBlock x:Name="LblTitle" Text="Kontrol suara sekitar" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource TextBrush}" Margin="2,0,0,10"/>
         <UniformGrid Columns="3">
           <Button x:Name="BtnNC"  Content="Noise Cancelling"   Style="{StaticResource RdBtn}" Height="34" Margin="3" FontSize="13"
                   Background="{DynamicResource BtnBrush}" Foreground="{DynamicResource TextBrush}" IsEnabled="False"/>
@@ -369,10 +373,118 @@ try {
   $win.Icon = [System.Windows.Media.Imaging.BitmapFrame]::Create($ms, [System.Windows.Media.Imaging.BitmapCreateOptions]::None, [System.Windows.Media.Imaging.BitmapCacheOption]::OnLoad)
 } catch { }
 $ctl = @{}
-foreach ($n in 'Dot','ConnText','BtnReconnect','BtnTheme','BtnNC','BtnAMB','BtnOff','AsmLabel','AsmSlider','ChkFocus','LogBox') { $ctl[$n] = $win.FindName($n) }
+foreach ($n in 'Dot','ConnText','BtnReconnect','BtnTheme','BtnLang','LblTitle','BtnNC','BtnAMB','BtnOff','AsmLabel','AsmSlider','ChkFocus','LogBox') { $ctl[$n] = $win.FindName($n) }
 
 $script:bc = New-Object System.Windows.Media.BrushConverter
 function Brush([string]$hex) { return $script:bc.ConvertFromString($hex) }
+
+# ---------- Bahasa: default ikut Windows (Indonesia -> id, lainnya -> en) ----------
+$script:strings = @{
+  id = @{
+    title = 'Kontrol suara sekitar'
+    reconnect = 'Sambung ulang'
+    off = 'Mati'
+    nc = 'Noise Cancelling'
+    amb = 'Ambient'
+    level = 'Level ambient: '
+    focus = 'Fokus ke suara orang (hanya di mode Ambient)'
+    theme = 'Tema: '
+    Sistem = 'Sistem'
+    Terang = 'Terang'
+    Gelap = 'Gelap'
+    themeTip = 'Klik untuk ganti: Sistem, Terang, Gelap'
+    notConnected = 'Belum tersambung'
+    searching = 'Mencari headphone...'
+    connected = 'Tersambung: '
+    connectFail = 'Gagal menyambung: '
+    lost = 'Koneksi terputus'
+    hpLost = 'Headphone terputus'
+    ready = 'Panel siap, menyambung otomatis...'
+    searchLog = 'Mencari headphone Sony yang sudah di-pairing...'
+    notFound = 'Headphone tidak ditemukan (pastikan menyala dan tersambung)'
+    noReply = 'Headphone tidak membalas perintah'
+    ignored = '(Belum tersambung, perintah diabaikan)'
+    noState = 'Status belum diterima dari headphone, tunggu dulu'
+    sending = 'Mengirim perintah: '
+    rfcomm = 'RFCOMM tersambung, mengirim init...'
+    initOk = 'Balasan init diterima: protokol Sony v2 cocok'
+    initRetry = 'Belum ada balasan init, coba lagi'
+    confirmed = 'Dikonfirmasi headphone: '
+    levelWord = 'level'
+    focusOn = 'fokus suara aktif'
+    focusOff = 'fokus suara mati'
+    sendFail = 'Gagal mengirim, dianggap terputus: '
+  }
+  en = @{
+    title = 'Ambient sound control'
+    reconnect = 'Reconnect'
+    off = 'Off'
+    nc = 'Noise Cancelling'
+    amb = 'Ambient'
+    level = 'Ambient level: '
+    focus = 'Focus on Voice (Ambient mode only)'
+    theme = 'Theme: '
+    Sistem = 'System'
+    Terang = 'Light'
+    Gelap = 'Dark'
+    themeTip = 'Click to switch: System, Light, Dark'
+    notConnected = 'Not connected'
+    searching = 'Looking for headphones...'
+    connected = 'Connected: '
+    connectFail = 'Could not connect: '
+    lost = 'Connection lost'
+    hpLost = 'Headphones disconnected'
+    ready = 'Panel ready, connecting...'
+    searchLog = 'Looking for paired Sony headphones...'
+    notFound = 'Headphones not found (make sure they are on and connected)'
+    noReply = 'The headphones did not reply to the command'
+    ignored = '(Not connected, command ignored)'
+    noState = 'No status from the headphones yet, please wait'
+    sending = 'Sending command: '
+    rfcomm = 'RFCOMM connected, sending init...'
+    initOk = 'Init reply received: Sony protocol v2'
+    initRetry = 'No init reply yet, retrying'
+    confirmed = 'Confirmed by headphones: '
+    levelWord = 'level'
+    focusOn = 'voice focus on'
+    focusOff = 'voice focus off'
+    sendFail = 'Sending failed, treated as disconnected: '
+  }
+}
+$script:langFile = Join-Path $env:APPDATA 'SonyPanel\bahasa.txt'
+$script:lang = 'en'
+$script:connKey = 'notConnected'; $script:connArg = ''
+function T([string]$key) { return $script:strings[$script:lang][$key] }
+function Read-Lang {
+  try {
+    $l = [IO.File]::ReadAllText($script:langFile).Trim()
+    if ($l -in 'id','en') { return $l }
+  } catch { }
+  if ([Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName -eq 'id') { return 'id' }
+  return 'en'
+}
+function Resolve-Msg([string]$m) { if ($m -in 'notFound','noReply') { return (T $m) } else { return $m } }
+function Set-Lang([string]$l, [bool]$save) {
+  $script:lang = $l
+  $ctl['BtnLang'].Content = $l.ToUpper()
+  $ctl['LblTitle'].Text = T 'title'
+  $ctl['BtnReconnect'].Content = T 'reconnect'
+  $ctl['BtnNC'].Content = T 'nc'
+  $ctl['BtnAMB'].Content = T 'amb'
+  $ctl['BtnOff'].Content = T 'off'
+  $ctl['ChkFocus'].Content = T 'focus'
+  $ctl['BtnTheme'].Content = (T 'theme') + (T $script:themeMode)
+  $ctl['BtnTheme'].ToolTip = T 'themeTip'
+  $lv = if ($script:asc) { [string][int]$ctl['AsmSlider'].Value } else { '--' }
+  $ctl['AsmLabel'].Text = (T 'level') + $lv
+  $ctl['ConnText'].Text = (T $script:connKey) + (Resolve-Msg $script:connArg)
+  if ($save) {
+    try {
+      [void][IO.Directory]::CreateDirectory((Split-Path -Parent $script:langFile))
+      [IO.File]::WriteAllText($script:langFile, $l)
+    } catch { }
+  }
+}
 
 # ---------- Tema: Sistem (default) / Terang / Gelap ----------
 $script:palette = @{
@@ -409,7 +521,7 @@ function Update-Theme {
 }
 function Set-ThemeMode([string]$mode, [bool]$save) {
   $script:themeMode = $mode
-  $ctl['BtnTheme'].Content = "Tema: $mode"
+  $ctl['BtnTheme'].Content = (T 'theme') + (T $mode)
   Update-Theme
   if ($save) {
     try {
@@ -441,7 +553,9 @@ $script:asc = $null
 $script:initOk = $false
 $script:suppressSlider = $false
 
-function Set-Connected([bool]$on, [string]$msg) {
+function Set-Connected([bool]$on, [string]$key, [string]$arg = '') {
+  $script:connKey = $key; $script:connArg = $arg
+  $msg = (T $key) + (Resolve-Msg $arg)
   if ($on) {
     $ctl['Dot'].Fill = Brush '#16A34A'
     $ctl['ConnText'].Text = $msg
@@ -488,7 +602,7 @@ $listenerScript = {
     # Satu perintah dalam satu waktu: tunggu ACK, kirim ulang maksimal 3x
     if ($null -ne $inflight -and ([DateTime]::UtcNow - $sentAt).TotalMilliseconds -gt 1500) {
       if ($tries -ge 3) {
-        $queue.Add(@{kind='log'; msg='Headphone tidak membalas perintah'}) | Out-Null
+        $queue.Add(@{kind='log'; msg='noReply'}) | Out-Null
         $inflight = $null
       } else { $tries++; $sentAt = [DateTime]::UtcNow; $resend = $true }
     } else { $resend = $false }
@@ -579,7 +693,7 @@ $connectScript = {
       } catch { }
     }
     if ($cx['Cancelled']) { return }
-    if (-not $target) { $queue.Add(@{kind='connectfail'; msg='Headphone tidak ditemukan (pastikan menyala dan tersambung)'}) | Out-Null; return }
+    if (-not $target) { $queue.Add(@{kind='connectfail'; msg='notFound'}) | Out-Null; return }
     if ($cx['Cancelled']) { return }
     $socket = New-Object Windows.Networking.Sockets.StreamSocket
     CWaitAction ($socket.ConnectAsync($target.ConnectionHostName, $target.ServiceId.AsString())) 12000
@@ -617,8 +731,8 @@ function Disconnect-Bt {
 }
 function Connect-Bt {
   Disconnect-Bt
-  Set-Connected $false 'Mencari headphone...'
-  Add-Log 'Mencari headphone Sony yang sudah di-pairing...'
+  Set-Connected $false 'searching'
+  Add-Log (T 'searchLog')
   $script:cx = [hashtable]::Synchronized(@{ Cancelled = $false })
   $script:connector = [runspacefactory]::CreateRunspace()
   $script:connector.Open()
@@ -628,16 +742,16 @@ function Connect-Bt {
   [void]$script:connectorPs.BeginInvoke()
 }
 function Send-Raw([byte[]]$payload) {
-  if (-not $script:socket) { Add-Log '(Belum tersambung, perintah diabaikan)'; return }
+  if (-not $script:socket) { Add-Log (T 'ignored'); return }
   $script:txQueue.Add(@{ payload = [byte[]]$payload }) | Out-Null
 }
 
-function Set-ModeUi([string]$modeTxt) {
+function Set-ModeUi([string]$mode) {
   foreach ($b in 'BtnNC','BtnAMB','BtnOff') {
     $ctl[$b].SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'BtnBrush')
     $ctl[$b].SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TextBrush')
   }
-  $active = switch ($modeTxt) { 'Noise Cancelling' { 'BtnNC' } 'Ambient' { 'BtnAMB' } 'Mati' { 'BtnOff' } }
+  $active = switch ($mode) { 'nc' { 'BtnNC' } 'amb' { 'BtnAMB' } 'off' { 'BtnOff' } }
   if ($active) { $ctl[$active].Background = Brush '#0067C0'; $ctl[$active].Foreground = Brush 'White' }
 }
 # Layout XM6: [68, 19, 01, nyala, mode(0 NC / 1 ambient), fokus suara, level 1-20, auto, sensitivitas]
@@ -650,7 +764,7 @@ function Copy-Asc {
   return ,$set
 }
 function Op-Ambient([string]$mode) {
-  if (-not $script:asc) { Add-Log 'Status belum diterima dari headphone, tunggu dulu'; return }
+  if (-not $script:asc) { Add-Log (T 'noState'); return }
   $set = Copy-Asc
   switch ($mode) {
     'nc'  { $set[3] = 0x01; $set[4] = 0x00 }
@@ -658,7 +772,7 @@ function Op-Ambient([string]$mode) {
     'off' { $set[3] = 0x00 }
   }
   Send-Raw $set
-  Add-Log "Mengirim perintah: $mode"
+  Add-Log ((T 'sending') + (T $mode))
 }
 function Op-Level([int]$level) {
   if (-not $script:asc) { return }
@@ -675,12 +789,13 @@ function Op-Focus([bool]$on) {
 }
 
 $ctl['BtnReconnect'].Add_Click({
-  try { Connect-Bt } catch { Set-Connected $false "Gagal menyambung: $($_.Exception.Message)"; Add-Log "Gagal menyambung: $($_.Exception.Message)" }
+  try { Connect-Bt } catch { Set-Connected $false 'connectFail' $_.Exception.Message; Add-Log ((T 'connectFail') + $_.Exception.Message) }
 })
 $ctl['BtnTheme'].Add_Click({
   $next = switch ($script:themeMode) { 'Sistem' { 'Terang' } 'Terang' { 'Gelap' } default { 'Sistem' } }
   Set-ThemeMode $next $true
 })
+$ctl['BtnLang'].Add_Click({ Set-Lang $(if ($script:lang -eq 'id') { 'en' } else { 'id' }) $true })
 $win.Add_SourceInitialized({ Update-TitleBar })
 $ctl['BtnNC'].Add_Click({ Op-Ambient 'nc' })
 $ctl['BtnAMB'].Add_Click({ Op-Ambient 'amb' })
@@ -695,7 +810,7 @@ $script:levelTimer.Add_Tick({
   Op-Level ([int]$ctl['AsmSlider'].Value)
 })
 $ctl['AsmSlider'].Add_ValueChanged({
-  $ctl['AsmLabel'].Text = "Level ambient: $([int]$ctl['AsmSlider'].Value)"
+  $ctl['AsmLabel'].Text = (T 'level') + [int]$ctl['AsmSlider'].Value
   if ($script:suppressSlider) { $script:levelTimer.Stop(); return }
   $script:levelTimer.Stop()
   $script:levelTimer.Start()
@@ -711,7 +826,7 @@ $timer.Add_Tick({
       ([DateTime]::UtcNow - $script:lastInitAt).TotalMilliseconds -gt 2500) {
     $script:initTries++
     $script:lastInitAt = [DateTime]::UtcNow
-    Add-Log "Belum ada balasan init, coba lagi ($script:initTries/3)..."
+    Add-Log "$(T 'initRetry') ($script:initTries/3)..."
     Send-Raw ([byte[]]@(0x00, 0x00))
   }
   while ($script:queue.Count -gt 0) {
@@ -720,26 +835,27 @@ $timer.Add_Tick({
       'init' {
         if (-not $script:initOk) {
           $script:initOk = $true
-          Add-Log 'Balasan init diterima: protokol Sony v2 cocok'
+          Add-Log (T 'initOk')
           Send-Raw ([byte[]]@(0x66, 0x19))
         }
       }
       'asc' {
         $script:asc = $ev.payload
         $p = $ev.payload
-        $modeTxt = if ($p[3] -eq 0x00) { 'Mati' } elseif ($p[4] -eq 0x00) { 'Noise Cancelling' } else { 'Ambient' }
+        $modeKey = if ($p[3] -eq 0x00) { 'off' } elseif ($p[4] -eq 0x00) { 'nc' } else { 'amb' }
         $focus = ($p[5] -eq 0x01)
         $lv = [int]$p[6]
         foreach ($n in 'BtnNC','BtnAMB','BtnOff','AsmSlider','ChkFocus') { $ctl[$n].IsEnabled = $true }
-        $ctl['AsmLabel'].Text = "Level ambient: $lv"
+        $ctl['AsmLabel'].Text = (T 'level') + $lv
         $script:suppressSlider = $true
         if ([int]$ctl['AsmSlider'].Value -ne $lv) { $ctl['AsmSlider'].Value = $lv }
         $script:suppressSlider = $false
         $ctl['ChkFocus'].IsChecked = $focus
-        Set-ModeUi $modeTxt
-        Add-Log "Dikonfirmasi headphone: $modeTxt, level $lv, fokus suara $(if ($focus) { 'aktif' } else { 'mati' })"
+        Set-ModeUi $modeKey
+        $focusTxt = if ($focus) { T 'focusOn' } else { T 'focusOff' }
+        Add-Log "$(T 'confirmed')$(T $modeKey), $(T 'levelWord') $lv, $focusTxt"
       }
-      'log' { Add-Log $ev.msg }
+      'log' { Add-Log (Resolve-Msg $ev.msg) }
       'connected' {
         $script:socket = $ev.socket; $script:writer = $ev.writer; $script:reader = $ev.reader
         $script:listener = [runspacefactory]::CreateRunspace()
@@ -748,36 +864,37 @@ $timer.Add_Tick({
         $script:listenerPs.Runspace = $script:listener
         [void]$script:listenerPs.AddScript($listenerScript).AddArgument($script:reader).AddArgument($script:writer).AddArgument($script:queue).AddArgument($script:flags).AddArgument($dllFile).AddArgument($script:txQueue)
         [void]$script:listenerPs.BeginInvoke()
-        Set-Connected $true "Tersambung: $($ev.name)"
-        Add-Log 'RFCOMM tersambung, mengirim init...'
+        Set-Connected $true 'connected' $ev.name
+        Add-Log (T 'rfcomm')
         $script:initOk = $false
         $script:initTries = 1
         $script:lastInitAt = [DateTime]::UtcNow
         Send-Raw ([byte[]]@(0x00, 0x00))
       }
       'connectfail' {
-        Add-Log "Gagal menyambung: $($ev.msg)"
+        Add-Log ((T 'connectFail') + (Resolve-Msg $ev.msg))
         Disconnect-Bt
-        Set-Connected $false "Gagal menyambung: $($ev.msg)"
+        Set-Connected $false 'connectFail' $ev.msg
       }
       'sendfail' {
-        Add-Log "Gagal mengirim: $($ev.msg) - dianggap terputus"
+        Add-Log ((T 'sendFail') + $ev.msg)
         Disconnect-Bt
-        Set-Connected $false 'Koneksi terputus (klik Sambung ulang)'
+        Set-Connected $false 'lost'
       }
       'closed' {
-        Add-Log "Koneksi headphone terputus ($($ev.msg))"
+        Add-Log "$(T 'hpLost') ($($ev.msg))"
         Disconnect-Bt
-        Set-Connected $false 'Headphone terputus (klik Sambung ulang)'
+        Set-Connected $false 'hpLost'
       }
     }
   }
 })
 
 $win.Add_Closing({ Disconnect-Bt })
-$win.Add_Loaded({ try { Connect-Bt } catch { Set-Connected $false "Gagal menyambung: $($_.Exception.Message)"; Add-Log "Gagal menyambung otomatis: $($_.Exception.Message)" } })
+$win.Add_Loaded({ try { Connect-Bt } catch { Set-Connected $false 'connectFail' $_.Exception.Message; Add-Log ((T 'connectFail') + $_.Exception.Message) } })
 Set-ThemeMode (Read-ThemeMode) $false
-Set-Connected $false 'Belum tersambung'
-Add-Log 'Panel siap, menyambung otomatis...'
+Set-Lang (Read-Lang) $false
+Set-Connected $false 'notConnected'
+Add-Log (T 'ready')
 $timer.Start()
 [void]$win.ShowDialog()

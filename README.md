@@ -7,7 +7,7 @@ An unofficial Windows panel for the Sony WH-1000XM6: noise cancelling, ambient s
 [Bahasa Indonesia](#bahasa-indonesia)
 
 <p>
-  <img src="screenshots/light.png" width="380" alt="Panel in light mode, connected to a WH-1000XM6 with Ambient selected">
+  <img src="screenshots/light.png" width="380" alt="Panel in light mode, connected to a WH-1000XM6 with Noise Cancelling selected">
   <img src="screenshots/dark.png" width="380" alt="The same panel in dark mode">
 </p>
 
@@ -19,8 +19,9 @@ An unofficial Windows panel for the Sony WH-1000XM6: noise cancelling, ambient s
 - Ambient level 1 to 20, and Focus on Voice
 - A button only turns blue after the headphones confirm the change
 - System, light and dark themes. System is the default, and your choice is remembered
+- English and Indonesian interface. It follows your Windows language at first; click **EN** or **ID** at the top right to switch
 
-The interface is in Indonesian: *Mati* = Off, *Sambung ulang* = Reconnect, *Tema* = Theme.
+The screenshots show the Indonesian interface.
 
 ## Requirements
 
@@ -49,7 +50,7 @@ powershell.exe -STA -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File
 
 ## Troubleshooting
 
-- **It does not connect:** connect the headphones in Windows, close Sound Connect on your phone, then click *Sambung ulang*.
+- **It does not connect:** connect the headphones in Windows, close Sound Connect on your phone, then click *Reconnect*.
 - **"Bluetooth Peripheral Device" under Other devices in Device Manager:** these are headphone services that have no Windows driver. This panel does not remove them. Keep the one containing `956C7B26` enabled, because the panel uses it.
 - **It opens in Notepad:** the shortcut points at the `.ps1` file directly. Use the target above.
 
@@ -59,7 +60,7 @@ A firmware update may break the panel.
 
 The panel opens Sony's RFCOMM service `956C7B26-D49A-4BA8-B03F-B17D393CB6E2` with built-in Windows Bluetooth APIs. The XM6 uses noise control sub-type `0x19`, where the XM5 uses `0x17`. Commands go out one at a time, each waiting for an acknowledgement.
 
-It makes no internet connections. It writes a small compiled helper to `%TEMP%` and your theme choice to `%APPDATA%\SonyPanel`.
+It makes no internet connections. It writes a small compiled helper to `%TEMP%` and your theme and language choices to `%APPDATA%\SonyPanel`.
 
 Speak-to-Chat is left out on purpose: its command shares an opcode with factory reset.
 
@@ -87,6 +88,7 @@ Panel Windows tidak resmi untuk Sony WH-1000XM6: noise cancelling, ambient sound
 - Level ambient 1 sampai 20, dan fokus ke suara orang
 - Tombol baru menjadi biru setelah headphone mengonfirmasi
 - Tema Sistem (default), Terang, dan Gelap. Pilihanmu diingat
+- Bahasa Indonesia dan Inggris. Awalnya mengikuti bahasa Windows; klik **ID** atau **EN** di kanan atas untuk mengganti
 
 ### Cara pakai
 
