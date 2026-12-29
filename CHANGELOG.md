@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 - 2026-12-29
+
+**English**
+
+- Added `Create-Shortcut.cmd`, which creates the desktop shortcut and icon from any folder.
+- Expanded the README with step-by-step setup, a guide to the controls, and a manual shortcut method.
+
+**Bahasa Indonesia**
+
+- Menambahkan `Create-Shortcut.cmd`, yang membuat shortcut desktop beserta ikonnya dari folder mana pun.
+- Melengkapi README dengan langkah pemasangan, panduan tombol, dan cara membuat shortcut manual.
+
 ## 1.1.0 - 2026-12-29
 
 **English**

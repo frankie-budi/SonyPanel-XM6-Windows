@@ -32,7 +32,7 @@ It has been tried on one WH-1000XM6. Other models are untested.
 
 1. Pair the WH-1000XM6 with Windows and make sure it is connected.
 2. On this page, click **Code > Download ZIP** and extract it.
-3. Put `SonyPanel-XM6.ps1` and `headphone.ico` in a folder you will keep, for example `C:\SonyPanel`.
+3. Put `SonyPanel-XM6.ps1`, `headphone.ico` and `Create-Shortcut.cmd` together in any folder you will keep.
 4. Open that folder in File Explorer, type `powershell` in the address bar and press **Enter**.
 5. Paste this command and press **Enter**:
 
@@ -57,26 +57,34 @@ Wait for the green dot, which means the headphones are connected.
 
 ## Desktop shortcut
 
-Do this once, then open the panel with a double-click.
+There are two ways. If one does not work, try the other. Your folder can be anywhere.
 
-1. Right-click the desktop and choose **New > Shortcut**.
-2. Paste this as the location. If your folder is different, change the path and keep the quotation marks:
+### Option 1: automatic
+
+1. Double-click `Create-Shortcut.cmd` in the folder that holds `SonyPanel-XM6.ps1`.
+2. If Windows warns about a downloaded file, choose **More info > Run anyway**.
+3. A **Sony XM6** shortcut with its icon appears on your desktop. It replaces an older shortcut of the same name.
+
+### Option 2: manual
+
+1. In File Explorer, right-click `SonyPanel-XM6.ps1` and choose **Copy as path**. On Windows 10, hold **Shift** while you right-click.
+2. Right-click the desktop and choose **New > Shortcut**.
+3. Paste this as the location, then replace `"PATH"` with the path you copied. The copied path already has quotation marks, so keep only one pair:
 
 ```
-powershell.exe -STA -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\SonyPanel\SonyPanel-XM6.ps1"
+powershell.exe -STA -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "PATH"
 ```
 
-3. Click **Next**, name it `Sony XM6`, then click **Finish**.
-4. Right-click the shortcut and choose **Properties > Change Icon > Browse**, then pick `headphone.ico`.
-5. Click **OK**, then **Apply**.
+4. Click **Next**, name it `Sony XM6`, then click **Finish**.
+5. Right-click the shortcut and choose **Properties > Change Icon > Browse**, pick `headphone.ico`, then click **OK** and **Apply**.
 
-If you move or rename the folder later, update the path under **Properties > Target**.
+If you move or rename the folder later, create the shortcut again.
 
 ## Troubleshooting
 
 - **It does not connect:** connect the headphones in Windows, close Sound Connect on your phone, then click *Reconnect*.
 - **"Bluetooth Peripheral Device" under Other devices in Device Manager:** these are headphone services that have no Windows driver. This panel does not remove them. Keep the one containing `956C7B26` enabled, because the panel uses it.
-- **It opens in Notepad:** the shortcut points at the `.ps1` file directly. Open **Properties** and replace the whole **Target** with the line from [Desktop shortcut](#desktop-shortcut).
+- **It opens in Notepad:** the shortcut points at the `.ps1` file directly. Delete it and create a new one with either way under [Desktop shortcut](#desktop-shortcut).
 
 A firmware update may break the panel.
 
@@ -90,7 +98,7 @@ Speak-to-Chat is left out on purpose: its command shares an opcode with factory 
 
 ## What's new
 
-**1.1.0:** added an English interface, with an EN / ID button to switch language. See the [changelog](CHANGELOG.md).
+**1.2.0:** added `Create-Shortcut.cmd`, which makes the desktop shortcut for you from any folder. See the [changelog](CHANGELOG.md).
 
 ## Credits
 
@@ -127,7 +135,7 @@ Panel Windows tidak resmi untuk Sony WH-1000XM6: noise cancelling, ambient sound
 
 1. Pairing WH-1000XM6 dengan Windows, dan pastikan sudah tersambung.
 2. Di halaman ini, klik **Code > Download ZIP**, lalu ekstrak.
-3. Taruh `SonyPanel-XM6.ps1` dan `headphone.ico` di folder tetap, misalnya `C:\SonyPanel`.
+3. Taruh `SonyPanel-XM6.ps1`, `headphone.ico`, dan `Create-Shortcut.cmd` bersama di folder tetap mana pun.
 4. Buka folder itu di File Explorer, ketik `powershell` di address bar, lalu tekan **Enter**.
 5. Tempel perintah ini, lalu tekan **Enter**:
 
@@ -152,29 +160,37 @@ Tunggu titik hijau, artinya headphone sudah tersambung.
 
 ### Shortcut di desktop
 
-Cukup sekali, setelah itu panel bisa dibuka dengan klik dua kali.
+Ada dua cara. Kalau salah satunya gagal, coba yang satunya. Foldernya boleh di mana saja.
 
-1. Klik kanan di desktop, pilih **New > Shortcut**.
-2. Tempel baris ini sebagai lokasinya. Kalau foldermu berbeda, ganti path-nya dan jangan hapus tanda kutipnya:
+**Cara 1: otomatis**
+
+1. Klik dua kali `Create-Shortcut.cmd` di folder yang berisi `SonyPanel-XM6.ps1`.
+2. Kalau Windows memberi peringatan karena filenya hasil unduhan, pilih **More info > Run anyway**.
+3. Shortcut **Sony XM6** beserta ikonnya muncul di desktop. Shortcut lama dengan nama yang sama akan diganti.
+
+**Cara 2: manual**
+
+1. Di File Explorer, klik kanan `SonyPanel-XM6.ps1`, lalu pilih **Copy as path**. Di Windows 10, tahan **Shift** saat klik kanan.
+2. Klik kanan di desktop, pilih **New > Shortcut**.
+3. Tempel baris ini sebagai lokasinya, lalu ganti `"PATH"` dengan path yang tadi disalin. Path itu sudah punya tanda kutip, jadi cukup satu pasang saja:
 
 ```
-powershell.exe -STA -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\SonyPanel\SonyPanel-XM6.ps1"
+powershell.exe -STA -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "PATH"
 ```
 
-3. Klik **Next**, beri nama `Sony XM6`, lalu klik **Finish**.
-4. Klik kanan shortcut-nya, pilih **Properties > Change Icon > Browse**, lalu pilih `headphone.ico`.
-5. Klik **OK**, lalu **Apply**.
+4. Klik **Next**, beri nama `Sony XM6`, lalu klik **Finish**.
+5. Klik kanan shortcut-nya, pilih **Properties > Change Icon > Browse**, pilih `headphone.ico`, lalu klik **OK** dan **Apply**.
 
-Kalau foldernya dipindah atau diganti nama, perbarui path-nya di **Properties > Target**.
+Kalau foldernya dipindah atau diganti nama, buat ulang shortcut-nya.
 
 ### Yang baru
 
-**1.1.0:** menambahkan tampilan bahasa Inggris, dengan tombol EN / ID untuk mengganti bahasa. Lihat [changelog](CHANGELOG.md).
+**1.2.0:** menambahkan `Create-Shortcut.cmd`, yang membuat shortcut desktop otomatis dari folder mana pun. Lihat [changelog](CHANGELOG.md).
 
 ### Kalau bermasalah
 
 - **Tidak tersambung:** sambungkan headphone di Windows, tutup Sound Connect di HP, lalu klik *Sambung ulang*.
 - **Ada "Bluetooth Peripheral Device" di Device Manager:** itu layanan headphone yang tidak punya driver Windows. Panel ini tidak menghilangkannya. Entri berkode `956C7B26` jangan dinonaktifkan, karena dipakai panel ini.
-- **Kebuka di Notepad:** shortcut-nya menunjuk langsung ke file `.ps1`. Buka **Properties**, lalu ganti seluruh isi **Target** dengan baris dari bagian [Shortcut di desktop](#shortcut-di-desktop).
+- **Kebuka di Notepad:** shortcut-nya menunjuk langsung ke file `.ps1`. Hapus, lalu buat yang baru dengan salah satu cara di bagian [Shortcut di desktop](#shortcut-di-desktop).
 
 Baru dicoba di satu unit WH-1000XM6. Update firmware bisa membuat panel ini tidak berfungsi.
