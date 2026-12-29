@@ -7,8 +7,8 @@ An unofficial Windows panel for the Sony WH-1000XM6: noise cancelling, ambient s
 [Bahasa Indonesia](#bahasa-indonesia)
 
 <p>
-  <img src="screenshots/light.png" width="380" alt="Panel in light mode, connected to a WH-1000XM6 with Noise Cancelling selected">
-  <img src="screenshots/dark.png" width="380" alt="The same panel in dark mode">
+  <img src="screenshots/light-en.png" width="380" alt="Panel in light mode, connected to a WH-1000XM6 with Noise Cancelling selected">
+  <img src="screenshots/dark-en.png" width="380" alt="The same panel in dark mode">
 </p>
 
 > Not affiliated with, endorsed by or supported by Sony. Use at your own risk.
@@ -20,8 +20,6 @@ An unofficial Windows panel for the Sony WH-1000XM6: noise cancelling, ambient s
 - A button only turns blue after the headphones confirm the change
 - System, light and dark themes. System is the default, and your choice is remembered
 - English and Indonesian interface. It follows your Windows language at first; click **EN** or **ID** at the top right to switch
-
-The screenshots show the Indonesian interface.
 
 ## Requirements
 
@@ -83,6 +81,11 @@ Speak-to-Chat is left out on purpose: its command shares an opcode with factory 
 ## Bahasa Indonesia
 
 Panel Windows tidak resmi untuk Sony WH-1000XM6: noise cancelling, ambient sound, dan fokus suara, tanpa aplikasi HP. Isinya satu skrip PowerShell. Tidak perlu driver, instalasi, atau hak admin.
+
+<p>
+  <img src="screenshots/light-id.png" width="380" alt="Panel mode terang, tersambung ke WH-1000XM6 dengan Noise Cancelling aktif">
+  <img src="screenshots/dark-id.png" width="380" alt="Panel yang sama dalam mode gelap">
+</p>
 
 > Tidak berafiliasi dengan Sony. Risiko pemakaian ditanggung sendiri.
 
