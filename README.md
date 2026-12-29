@@ -64,6 +64,10 @@ It makes no internet connections. It writes a small compiled helper to `%TEMP%` 
 
 Speak-to-Chat is left out on purpose: its command shares an opcode with factory reset.
 
+## What's new
+
+**1.1.0:** added an English interface, with an EN / ID button to switch language. See the [changelog](CHANGELOG.md).
+
 ## Credits
 
 - Based on [SonyXM5Panel](https://github.com/pachellber-marine/SonyXM5Panel) by pachellber-marine (MIT)
@@ -103,6 +107,10 @@ Untuk shortcut di desktop, pakai Target ini (sesuaikan path-nya), lalu pilih `he
 ```
 powershell.exe -STA -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\SonyPanel\SonyPanel-XM6.ps1"
 ```
+
+### Yang baru
+
+**1.1.0:** menambahkan tampilan bahasa Inggris, dengan tombol EN / ID untuk mengganti bahasa. Lihat [changelog](CHANGELOG.md).
 
 ### Kalau bermasalah
 
