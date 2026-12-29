@@ -6,6 +6,11 @@ An unofficial Windows panel for the Sony WH-1000XM6: noise cancelling, ambient s
 
 [Bahasa Indonesia](#bahasa-indonesia)
 
+<p>
+  <img src="screenshots/light.png" width="380" alt="Panel in light mode, connected to a WH-1000XM6 with Ambient selected">
+  <img src="screenshots/dark.png" width="380" alt="The same panel in dark mode">
+</p>
+
 > Not affiliated with, endorsed by or supported by Sony. Use at your own risk.
 
 ## Features
